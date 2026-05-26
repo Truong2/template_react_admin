@@ -1,0 +1,30 @@
+#!/bin/sh
+
+MSG=$(cat "$1")
+PATTERN='^(feat|fix|perf|refactor|style|test|docs|build|ci|chore|revert)(\(.+\))?!?: .+'
+
+# ─── 3. Check format ──────────────────────────────────────────────
+if ! echo "$MSG" | grep -qE "$PATTERN"; then
+  echo ""
+  echo "❌ Invalid commit message format!"
+  echo ""
+  echo "   Format : <type>(<scope>): <description>"
+  echo "   Types  : feat | fix | perf | refactor | style | test | docs | build | ci | chore | revert"
+  echo "   Example: feat(auth): add JWT authentication"
+  echo ""
+  echo "   Got: $MSG"
+  echo ""
+  exit 1
+fi
+
+# ─── Check length ─────────────────────────────────────────────────
+LENGTH=$(echo "$MSG" | head -1 | wc -c)
+if [ "$LENGTH" -gt 73 ]; then  # 72 chars + newline
+  echo ""
+  echo "❌ Commit subject too long! (max 72 chars, got $((LENGTH - 1)))"
+  echo ""
+  exit 1
+fi
+
+echo "✅ Commit message OK."
+exit 0

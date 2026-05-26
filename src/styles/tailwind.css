@@ -1,0 +1,125 @@
+@config "../../tailwind.config.cjs";
+
+/* Tailwind v4: import only what we need, disable preflight (base reset). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@layer utilities {
+  .heading-1 {
+    @apply text-[45px] font-semibold leading-[125%];
+  }
+  .heading-2 {
+    @apply text-[40px] font-semibold leading-[125%];
+  }
+  .heading-3 {
+    @apply text-[36px] font-semibold leading-[125%];
+  }
+  .heading-4 {
+    @apply text-[32px] font-semibold leading-[125%];
+  }
+  .heading-5 {
+    @apply text-[28px] font-semibold leading-[125%];
+  }
+  .heading-6 {
+    @apply text-[24px] font-semibold leading-[125%];
+  }
+  .title-20 {
+    @apply text-[20px] font-bold leading-[150%];
+  }
+  .title-18 {
+    @apply text-[18px] font-bold leading-[150%];
+  }
+  .title-16 {
+    @apply text-[18px] font-bold leading-[150%];
+  }
+  .title-14 {
+    @apply text-[14px] font-bold leading-[150%];
+  }
+  .title-13 {
+    @apply text-[13px] font-bold leading-[150%];
+  }
+  .title-12 {
+    @apply text-[12px] font-bold leading-[150%];
+  }
+  .subtitle-20 {
+    @apply text-[20px] font-semibold leading-[135%];
+  }
+  .subtitle-18 {
+    @apply text-[18px] font-semibold leading-[135%];
+  }
+  .subtitle-16 {
+    @apply text-[16px] font-semibold leading-[135%];
+  }
+  .subtitle-14 {
+    @apply text-[14px] font-semibold leading-[135%];
+  }
+  .subtitle-13 {
+    @apply text-[13px] font-semibold leading-[135%];
+  }
+  .subtitle-12 {
+    @apply text-[12px] font-semibold leading-[135%];
+  }
+  .subtitle-10 {
+    @apply text-[10px] font-semibold leading-[135%];
+  }
+  .content-20 {
+    @apply text-[20px] font-normal leading-[135%];
+  }
+  .content-18 {
+    @apply text-[18px] font-normal leading-[135%];
+  }
+  .content-16 {
+    @apply text-[16px] font-normal leading-[135%];
+  }
+  .content-14 {
+    @apply text-[14px] font-normal leading-[135%];
+  }
+  .content-13 {
+    @apply text-[13px] font-normal leading-[135%];
+  }
+  .content-12 {
+    @apply text-[12px] font-normal leading-[135%];
+  }
+  .content-10 {
+    @apply text-[10px] font-normal leading-[135%];
+  }
+  .button-tab {
+    @apply text-[20px] font-normal leading-[135%];
+  }
+  .button-text {
+    @apply text-[14px] font-semibold leading-[100%];
+  }
+  .button-text-link {
+    @apply text-[14px] font-medium leading-[150%] underline;
+  }
+
+  .h1 {
+    @apply text-6xl leading-xl font-semibold;
+  }
+  .h2 {
+    @apply text-5xl leading-xl font-semibold;
+  }
+  .h3 {
+    @apply text-4xl leading-base font-semibold;
+  }
+  .h4 {
+    @apply text-3xl leading-base font-semibold;
+  }
+  .h5 {
+    @apply text-2xl leading-base font-semibold;
+  }
+  .h6 {
+    @apply text-xl leading-base font-semibold;
+  }
+  .sub-heading {
+    @apply text-sm leading-base font-semibold;
+  }
+  .body {
+    @apply text-sm leading-base font-medium;
+  }
+  .body-sm {
+    @apply text-xs leading-base font-medium;
+  }
+}
+

@@ -1,0 +1,79 @@
+// size screen responsive
+// Small devices (landscape phones, 576px and up)
+// Extra large devices (large desktops, 1200px and up)
+// Large devices (desktops, 992px and up)
+// Medium devices (tablets, 768px and up)
+$breakpoint_mobile_max: 575px;
+$breakpoint_tablet_max: 767px;
+$breakpoint_desktop_max: 991px;
+$breakpoint_large_desktop_max: 1199px;
+$breakpoint_ultra_desktop_max: 1600px;
+$height_input: 40px;
+
+//color
+$color_white: #fff;
+$color_black: #000;
+$color_black_1: #0c0d10;
+$color_black_2: #0f151d;
+$color_black_3: #1a2230;
+$color_black_4: #0f131a;
+$color_gray: #e0e0e0;
+$color_gray_1: #f9f9f9;
+$color_gray_2: #adadad;
+$color_gray_3: #333333;
+$color_gray_4: #383d45;
+$color_gray_5: #454545;
+$color_gray_6: #878787;
+$color_gray_7: #d1d1d1;
+$color_gray_8: #787878;
+$color_green: #00816e;
+$color_green_1: #4ecdc4;
+$color_blue: #21324d;
+$color_blue_1: #324563;
+$color_blue_2: #008ac3;
+$color_blue_3: #21a0af;
+$color_blue_4: #c6c8cd;
+$color_blue_5: #2ef0d7;
+$color_blue_6: #1b263a;
+
+$color_primary: #00816e;
+$color_primary_2: #e8f7f5;
+
+// New color palette from TypeScript constants
+$color_primary_new: #476cff;
+$color_secondary: #232323;
+$color_title: #2f3835;
+$color_content_body: #77827e;
+$color_content_placeholder_1: #969696;
+$color_content_placeholder_2: #517958;
+$color_white_new: #ffffff;
+
+// Neutral colors
+$color_neutral_900: #202025;
+$color_neutral_800: #37383c;
+$color_neutral_700: #9a9da4;
+$color_neutral_600: #ededed;
+$color_neutral_500: #f4f4f4;
+$color_neutral_400: #f3f3f3;
+$color_neutral_300: #919196;
+$color_neutral_200: #ebecf0;
+$color_neutral_100: #ffffff;
+$color_neutral_0: #f5f6fa;
+
+// Stroke colors
+$color_stroke_1: #e2d9cf;
+$color_stroke_2: #afd8b8;
+
+// Status colors
+$color_blue_new: #808080;
+$color_orange: #ff7f50;
+$color_red: #ff3a5e;
+$color_green_new: #0fb863;
+$color_yellow: #f0fd67;
+
+$header_height: 80px;
+$footer_height: 70px;
+
+$form_border_radius: 6px;
+$form_input_background: #f6f8fa;
+$form_input_background_disabled: #f6f6f6;

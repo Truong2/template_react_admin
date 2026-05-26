@@ -1,0 +1,4 @@
+#!/bin/sh
+
+"$(dirname "$0")/commit-mst" "$1"
+npx --no -- commitlint --edit "$1"

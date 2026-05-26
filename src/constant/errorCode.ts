@@ -1,0 +1,5 @@
+export const ERROR_CODE = {
+  E_INVALID_PARAMS: 0,
+  E_WRONG_PASSWORD: 1,
+  E_WRONG_NEW_PASSWORD: -1,
+};

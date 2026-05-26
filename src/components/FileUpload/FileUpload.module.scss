@@ -1,0 +1,45 @@
+.file-upload-wrapper {
+  .file-upload-dragger {
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    background: #fafafa;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: #3b82f6;
+      background: #f0f9ff;
+    }
+
+    .ant-upload-drag-icon {
+      margin-bottom: 16px;
+
+      .anticon {
+        font-size: 48px;
+        color: #9ca3af;
+      }
+    }
+
+    .ant-upload-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .ant-upload-hint {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0;
+
+      .text-primary {
+        color: #3b82f6;
+        text-decoration: underline;
+        cursor: pointer;
+
+        &:hover {
+          color: #2563eb;
+        }
+      }
+    }
+  }
+}

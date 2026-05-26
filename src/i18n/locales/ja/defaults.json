@@ -1,0 +1,78 @@
+{
+  "common": {
+    "confirm": "確認",
+    "continue": "続ける",
+    "no_column": "No.",
+    "created_date": "作成日",
+    "created_from": "作成日（から）",
+    "created_to": "作成日（まで）",
+    "status": "ステータス",
+    "actions": "操作",
+    "yes": "はい",
+    "no": "いいえ",
+    "no_data": "データなし"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "coming_soon": "Coming soon",
+    "closed": "Closed",
+    "all_status": "すべてのステータス"
+  },
+  "header": {
+    "change_password": "パスワードを変更する",
+    "log_out": "ログアウト",
+    "sign_out": "サインアウト",
+    "change_password_button": "パスワードを変更する"
+  },
+  "footer": {
+    "copyright": "Copyright © 2026 {{companyName}}. All rights reserved."
+  },
+  "login": {
+    "signin": "サインイン",
+    "welcome_to_admin_web": "の管理画面へようこそ",
+    "back_to_login": "ログインに戻る",
+    "forgot_password_link": "パスワードをお忘れですか？",
+    "reset_password": "パスワードを再設定する",
+    "reset_password_desc": "<0>{{email}}</0>に送信された6桁の認証コードを入力してください。<br/>コードは30分間有効です。",
+    "reset_password_desc_2": "新しいパスワードを入力してください",
+    "forgot_password": "パスワードをお忘れですか",
+    "forgot_password_desc": "リセットする方法についてメールにてご連絡いたします",
+    "otp_desc": "メールを受け取っていない場合は、次のことを行ってください。",
+    "otp_step_1": "提供されたメールアドレスが正しいことを確認してください",
+    "otp_step_2": "スパムまたは他のフォルダーをチェックする。",
+    "otp_step_3": "メールのホワイトリストを設定する。",
+    "otp_step_4": "メールのクライアントソフトが正常に動作していることを確認する。",
+    "resend": "コード再送信",
+    "verify_otp": "OTPコード",
+    "back_verify_otp": "OTPを確認するため戻る"
+  },
+  "label": {
+    "email": "Eメール",
+    "email_placeholder": "メールアドレスを入力してください",
+    "password": "パスワード",
+    "password_placeholder": "パスワードを入力してください",
+    "verification_code": "F",
+    "current_password": "現在パスワード",
+    "current_password_placeholder": "現在のパスワードを入力してください",
+    "new_password": "新しいパスワード",
+    "new_password_placeholder": "新しいパスワードを入力してください",
+    "re_enter_password": "パスワードを再入力してください",
+    "re_enter_password_placeholder": "新しいパスワードを再入力してください"
+  },
+  "message": {
+    "E0": "サーバーエラー。後でもう一度やり直してください",
+    "E1": "{{field}}は必須項目です",
+    "E2": "{{field}}は形式が間違っています",
+    "E3": "パスワードには、少なくとも1大文字、1小文字、1特殊文字を含む8 文字に設定してください",
+    "E4": "パスワードが一致しません",
+    "E5": "システムには{{tabName}}はありません",
+    "E6": "システムには該当する{{tabName}}はありません",
+    "E7": "無効な{{field}}",
+    "E8": "新しいパスワードは現在のパスワードと同じにしてはいけません。",
+    "E9": "{{field}}は0より大きくなければなりません",
+    "E10": "メールが存在しません",
+    "E11": "メールアドレスまたはパスワードが間違っています。 もう一度試してください",
+    "E12": "新しいパスワードは現在のパスワードと同じにすることはできません"
+  }
+}

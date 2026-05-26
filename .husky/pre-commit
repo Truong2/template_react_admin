@@ -1,0 +1,62 @@
+#!/bin/sh
+
+# ─── 1. Lint-staged ───────────────────────────────────────────────
+echo ""
+echo "🔎 Running lint-staged..."
+npx lint-staged
+
+LINT_EXIT=$?
+if [ $LINT_EXIT -ne 0 ]; then
+  echo ""
+  echo "❌ Lint errors found! Fix before committing."
+  exit 1
+fi
+echo "✅ Lint passed."
+
+# ─── 2. Check if package.json changed ────────────────────────────
+STAGED=$(git diff --cached --name-only)
+
+if echo "$STAGED" | grep -q "package.json"; then
+  echo ""
+  echo "⚠️  package.json has changed!"
+  echo ""
+
+  echo "📦 Packages diff:"
+  git diff --cached package.json | grep "^[+-]" | grep -v "^[+-]\{3\}" | grep -E '"[^"]+": "[^"]+"' | head -20
+  echo ""
+
+  exec < /dev/tty
+  printf "❓ Are you sure about these package changes? (y/n): "
+  read CONFIRM
+
+  if [ "$CONFIRM" != "y" ] && [ "$CONFIRM" != "Y" ]; then
+    echo "🚫 Commit cancelled."
+    exit 1
+  fi
+
+  echo ""
+  echo "🔍 Running yarn audit (prod deps, high/critical only)..."
+  AUDIT_JSON=$(yarn audit --groups dependencies --json || true)
+
+  AUDIT_COUNTS=$(printf "%s\n" "$AUDIT_JSON" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let high=0,critical=0;for(const line of s.split(/\\r?\\n/)){if(!line.trim())continue;try{const j=JSON.parse(line);if(j.type==='auditSummary'&&j.data&&j.data.vulnerabilities){high=j.data.vulnerabilities.high||0;critical=j.data.vulnerabilities.critical||0;}}catch{}}process.stdout.write(String(high)+','+String(critical));});")
+  IFS=',' read -r HIGH_COUNT CRITICAL_COUNT <<EOF
+$AUDIT_COUNTS
+EOF
+
+  if [ "${HIGH_COUNT:-0}" -gt 0 ] || [ "${CRITICAL_COUNT:-0}" -gt 0 ]; then
+    echo ""
+    echo "❌ yarn audit found HIGH/CRITICAL vulnerabilities in production dependencies!"
+    echo "   high=${HIGH_COUNT:-0}, critical=${CRITICAL_COUNT:-0}"
+    echo ""
+    printf "⚠️  Commit anyway? (y/n): "
+    read FORCE
+    if [ "$FORCE" != "y" ] && [ "$FORCE" != "Y" ]; then
+      echo "🚫 Commit blocked."
+      exit 1
+    fi
+  else
+    echo "✅ Audit passed (no high/critical in production dependencies)."
+  fi
+fi
+
+exit 0

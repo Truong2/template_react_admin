@@ -1,0 +1,57 @@
+.search-panel {
+  border: 1px solid $color_neutral_200;
+  border-radius: 8px;
+  padding: 20px 24px;
+
+  &__grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $color_neutral_800;
+  }
+
+  &__control {
+    .form-item {
+      margin-bottom: 0;
+    }
+
+    .ant-input,
+    .ant-input-search,
+    .ant-select-selector,
+    .ant-picker {
+      background-color: $form_input_background;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  &__submit {
+    padding: 10px 28px;
+    background-color: $color_neutral_900;
+    color: $color_white;
+    border: none;
+    border-radius: $form_border_radius;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
