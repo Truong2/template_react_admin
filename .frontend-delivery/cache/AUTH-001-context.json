@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 5,
+  "generatedAt": "2026-07-21T16:18:06.040Z",
+  "agent": "claude",
+  "modelIdentity": null,
+  "expectedModelIdentity": "opus",
+  "modeAgentPolicy": {
+    "agent": "plan-agent",
+    "execution": "isolated-llm",
+    "modelClass": "strong-reasoning",
+    "effort": "high"
+  },
+  "fixTarget": null,
+  "task": {
+    "id": "AUTH-001",
+    "title": "Login, Session Refresh & Password Recovery",
+    "profile": "standard",
+    "profileDecision": {
+      "requested": "standard",
+      "candidate": "standard",
+      "selected": "standard",
+      "reasons": ["Explicit profile request"]
+    },
+    "facets": ["ui", "form", "api", "security"]
+  },
+  "currentStep": "plan",
+  "objective": "Implement MOD_001 FEAT_AUTH_001 frontend: email/password login, silent session refresh with in-flight request queue, non-enumerating forgot/reset password flow, and no-project-access empty state.",
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "text": "AC_FEAT_AUTH_001_01 login returns tokens+identity no project list"
+    },
+    {
+      "id": "AC-02",
+      "text": "AC_FEAT_AUTH_001_03 refresh rotates token pair"
+    },
+    {
+      "id": "AC-03",
+      "text": "AC_FEAT_AUTH_001_04 reused refresh token forces re-login"
+    },
+    {
+      "id": "AC-04",
+      "text": "AC_FEAT_AUTH_001_05 forgot-password identical response regardless of email existence"
+    },
+    {
+      "id": "AC-05",
+      "text": "AC_FEAT_AUTH_001_06 reset with valid token+strong password succeeds"
+    },
+    {
+      "id": "AC-06",
+      "text": "no-project-access empty state directs user to contact Admin"
+    }
+  ],
+  "scope": {
+    "mode": "bounded",
+    "in": [
+      "Login form UI+validation",
+      "Forgot password form",
+      "Reset password form strength+match validation",
+      "Silent refresh axios interceptor with request queue",
+      "No-access empty state screen",
+      "error code to message mapping"
+    ],
+    "out": [
+      "Backend brute-force lockout",
+      "Redis rate-limiting",
+      "server-side token persistence",
+      "permission my-projects endpoint (MOD_006)",
+      "email delivery"
+    ],
+    "allowedPaths": [
+      "src\\modules\\Authentication",
+      "src\\services\\authService",
+      "src\\services\\axios.ts",
+      "src\\pages",
+      "src\\routes",
+      "src\\i18n"
+    ]
+  },
+  "compiledContract": null,
+  "selectedChecklistId": null,
+  "inputs": [
+    {
+      "path": "docs\\srs\\mr-srs-mod-001-auth.md",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 47
+        }
+      ],
+      "reason": "Task input/specification"
+    }
+  ],
+  "references": [
+    {
+      "path": ".frontend-delivery/core/contract.md",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 13
+        }
+      ],
+      "reason": "Core planning contract"
+    },
+    {
+      "path": "docs/frontend-context/engineering.md",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 75
+        }
+      ],
+      "reason": "Project conventions"
+    },
+    {
+      "path": ".frontend-delivery/references/frontend-engineering.md",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 50
+        }
+      ],
+      "reason": "Mode reference: frontend-engineering.md"
+    }
+  ],
+  "sources": [
+    {
+      "path": "src\\modules\\Authentication\\components\\Login\\index.tsx",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 44
+        }
+      ],
+      "reason": "Explicit task source"
+    },
+    {
+      "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 53
+        }
+      ],
+      "reason": "Explicit task source"
+    },
+    {
+      "path": "src\\modules\\Authentication\\constants\\schema.ts",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 45
+        }
+      ],
+      "reason": "Explicit task source"
+    },
+    {
+      "path": "src\\modules\\Authentication\\constants\\dto.ts",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 36
+        }
+      ],
+      "reason": "Explicit task source"
+    },
+    {
+      "path": "src\\services\\authService\\index.ts",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 42
+        }
+      ],
+      "reason": "Explicit task source"
+    },
+    {
+      "path": "src\\services\\axios.ts",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 49
+        }
+      ],
+      "reason": "Explicit task source"
+    }
+  ],
+  "changeSet": null,
+  "snapshot": null,
+  "capabilities": {
+    "generatedAt": "2026-07-21T16:18:06.019Z",
+    "packageManager": "yarn",
+    "nodeModules": true,
+    "git": true,
+    "commands": {
+      "typecheck": {
+        "command": "tsc --noEmit",
+        "configured": true,
+        "script": null,
+        "scriptExists": true,
+        "dependencyReadiness": "not-required",
+        "runnableNow": true
+      },
+      "lint": {
+        "command": "yarn run lint",
+        "configured": true,
+        "script": "lint",
+        "scriptExists": true,
+        "dependencyReadiness": "ready",
+        "runnableNow": true
+      },
+      "build": {
+        "command": "yarn run build",
+        "configured": true,
+        "script": "build",
+        "scriptExists": true,
+        "dependencyReadiness": "ready",
+        "runnableNow": true
+      }
+    },
+    "browser": false,
+    "visualDiff": false,
+    "runtimeExecutionReceipt": false,
+    "executionReceiptVerifier": {
+      "enabled": false,
+      "verifierCommand": null
+    }
+  },
+  "commands": [
+    {
+      "name": "typecheck",
+      "command": "tsc --noEmit",
+      "capability": {
+        "command": "tsc --noEmit",
+        "configured": true,
+        "script": null,
+        "scriptExists": true,
+        "dependencyReadiness": "not-required",
+        "runnableNow": true
+      }
+    },
+    {
+      "name": "lint",
+      "command": "yarn run lint",
+      "capability": {
+        "command": "yarn run lint",
+        "configured": true,
+        "script": "lint",
+        "scriptExists": true,
+        "dependencyReadiness": "ready",
+        "runnableNow": true
+      }
+    },
+    {
+      "name": "build",
+      "command": "yarn run build",
+      "capability": {
+        "command": "yarn run build",
+        "configured": true,
+        "script": "build",
+        "scriptExists": true,
+        "dependencyReadiness": "ready",
+        "runnableNow": true
+      }
+    }
+  ],
+  "excluded": {
+    "rawInputs": false,
+    "unrelatedSources": true,
+    "fullRepositoryScan": true,
+    "originalDesignAssets": false
+  },
+  "budget": {
+    "sourceFiles": 6,
+    "sourceLines": 1000,
+    "referenceFiles": 3,
+    "inputFiles": 3,
+    "inputLines": 600,
+    "tokenLimit": 4500,
+    "remainingSourceLines": 731,
+    "remainingInputLines": 553,
+    "expansion": {
+      "max_rounds": 2,
+      "files_per_round": 3
+    }
+  },
+  "rules": [
+    "Run one isolated Plan Agent.",
+    "Resolve project conventions and canonical source before baseline rules.",
+    "Compile one rule-backed quality contract per checklist item.",
+    "Read only listed paths/ranges and do not create nested specialist agents."
+  ],
+  "nextCli": [
+    "node bin/fe-kit.mjs advance AUTH-001 --agent <claude|codex> --model <actual-model-id> --run-id <run-id> --packet-hash <packet-hash>"
+  ],
+  "packetHash": "4afa1fd9a381424a95397fcb9f1692fc38c156ae9eb60c1bff72478d886e78ba",
+  "tokenEstimate": {
+    "method": "characters-divided-by-four",
+    "estimatedTokens": 6038,
+    "breakdown": {
+      "metadata": 1002,
+      "references": 1877,
+      "inputs": 1124,
+      "source": 2035
+    }
+  },
+  "budgetStatus": {
+    "limit": 4500,
+    "exceeded": true,
+    "suggestions": [
+      "Split Build by checklist item or narrow source ranges",
+      "Reduce mode references to the single relevant facet guide"
+    ]
+  }
+}

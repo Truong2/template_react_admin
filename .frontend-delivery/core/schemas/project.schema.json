@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend Delivery Project Config",
+  "type": "object",
+  "required": ["schemaVersion", "project", "paths", "commands", "verification", "quality", "agents"],
+  "properties": {
+    "schemaVersion": {
+      "const": 5
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "framework", "sourceRoot"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "framework": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRoot": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "stack": {
+      "type": "object"
+    },
+    "paths": {
+      "type": "object"
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "verification": {
+      "type": "object"
+    },
+    "context": {
+      "type": "object"
+    },
+    "reporting": {
+      "type": "object"
+    },
+    "capabilities": {
+      "type": "object"
+    },
+    "quality": {
+      "type": "object"
+    },
+    "agents": {
+      "type": "object"
+    }
+  }
+}

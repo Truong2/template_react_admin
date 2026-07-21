@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-07-21T16:18:06.350Z",
+  "packageManager": "yarn",
+  "nodeModules": true,
+  "git": true,
+  "commands": {
+    "typecheck": {
+      "command": "tsc --noEmit",
+      "configured": true,
+      "script": null,
+      "scriptExists": true,
+      "dependencyReadiness": "not-required",
+      "runnableNow": true
+    },
+    "lint": {
+      "command": "yarn run lint",
+      "configured": true,
+      "script": "lint",
+      "scriptExists": true,
+      "dependencyReadiness": "ready",
+      "runnableNow": true
+    },
+    "build": {
+      "command": "yarn run build",
+      "configured": true,
+      "script": "build",
+      "scriptExists": true,
+      "dependencyReadiness": "ready",
+      "runnableNow": true
+    }
+  },
+  "browser": false,
+  "visualDiff": false,
+  "runtimeExecutionReceipt": false,
+  "executionReceiptVerifier": {
+    "enabled": false,
+    "verifierCommand": null
+  }
+}

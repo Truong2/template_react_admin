@@ -1,0 +1,169 @@
+{
+  "version": 4,
+  "profiles": {
+    "quick": {
+      "steps": ["implement", "verify", "handoff"],
+      "budgets": {
+        "implement": {
+          "source_files": 4,
+          "source_lines": 700,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 2800
+        },
+        "verify": {
+          "source_files": 0,
+          "source_lines": 0,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 1000
+        },
+        "handoff": {
+          "source_files": 0,
+          "source_lines": 0,
+          "reference_files": 0,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 700
+        },
+        "fix": {
+          "source_files": 4,
+          "source_lines": 700,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 2800
+        }
+      },
+      "expansion": {
+        "max_rounds": 2,
+        "files_per_round": 3
+      },
+      "required_commands": ["typecheck"],
+      "plan_required": false,
+      "review_required": false
+    },
+    "standard": {
+      "steps": ["plan", "implement", "review", "verify", "handoff"],
+      "budgets": {
+        "plan": {
+          "source_files": 6,
+          "source_lines": 1000,
+          "reference_files": 3,
+          "input_files": 3,
+          "input_lines": 600,
+          "token_limit": 4500
+        },
+        "implement": {
+          "source_files": 5,
+          "source_lines": 900,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 3500
+        },
+        "verify": {
+          "source_files": 0,
+          "source_lines": 0,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 1200
+        },
+        "handoff": {
+          "source_files": 0,
+          "source_lines": 0,
+          "reference_files": 0,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 800
+        },
+        "fix": {
+          "source_files": 4,
+          "source_lines": 700,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 3000
+        },
+        "review": {
+          "source_files": 6,
+          "source_lines": 1000,
+          "reference_files": 2,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 3200
+        }
+      },
+      "expansion": {
+        "max_rounds": 2,
+        "files_per_round": 3
+      },
+      "required_commands": ["typecheck", "lint", "test"],
+      "plan_required": true,
+      "review_required": true
+    },
+    "strict": {
+      "steps": ["plan", "implement", "review", "verify", "handoff"],
+      "budgets": {
+        "plan": {
+          "source_files": 8,
+          "source_lines": 1600,
+          "reference_files": 4,
+          "input_files": 4,
+          "input_lines": 900,
+          "token_limit": 6500
+        },
+        "implement": {
+          "source_files": 6,
+          "source_lines": 1200,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 4500
+        },
+        "review": {
+          "source_files": 8,
+          "source_lines": 1400,
+          "reference_files": 3,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 4000
+        },
+        "verify": {
+          "source_files": 0,
+          "source_lines": 0,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 1500
+        },
+        "handoff": {
+          "source_files": 0,
+          "source_lines": 0,
+          "reference_files": 0,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 900
+        },
+        "fix": {
+          "source_files": 4,
+          "source_lines": 700,
+          "reference_files": 1,
+          "input_files": 0,
+          "input_lines": 0,
+          "token_limit": 3000
+        }
+      },
+      "expansion": {
+        "max_rounds": 2,
+        "files_per_round": 3
+      },
+      "required_commands": ["typecheck", "lint", "test", "build"],
+      "plan_required": true,
+      "review_required": true
+    }
+  }
+}

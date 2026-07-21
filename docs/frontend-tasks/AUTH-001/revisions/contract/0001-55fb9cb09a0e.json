@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 2,
+  "version": 1,
+  "generatedAt": "2026-07-21T16:18:06.418Z",
+  "task": {
+    "id": "AUTH-001",
+    "title": "Login, Session Refresh & Password Recovery",
+    "profile": "standard",
+    "facets": ["ui", "form", "api", "security"]
+  },
+  "scope": {
+    "mode": "bounded",
+    "in": [
+      "Login form UI+validation",
+      "Forgot password form",
+      "Reset password form strength+match validation",
+      "Silent refresh axios interceptor with request queue",
+      "No-access empty state screen",
+      "error code to message mapping"
+    ],
+    "out": [
+      "Backend brute-force lockout",
+      "Redis rate-limiting",
+      "server-side token persistence",
+      "permission my-projects endpoint (MOD_006)",
+      "email delivery"
+    ],
+    "allowedPaths": [
+      "src\\modules\\Authentication",
+      "src\\services\\authService",
+      "src\\services\\axios.ts",
+      "src\\pages",
+      "src\\routes",
+      "src\\i18n"
+    ]
+  },
+  "effectiveRequirements": [
+    {
+      "id": "AC-01",
+      "text": "AC_FEAT_AUTH_001_01 login returns tokens+identity no project list"
+    },
+    {
+      "id": "AC-02",
+      "text": "AC_FEAT_AUTH_001_03 refresh rotates token pair"
+    },
+    {
+      "id": "AC-03",
+      "text": "AC_FEAT_AUTH_001_04 reused refresh token forces re-login"
+    },
+    {
+      "id": "AC-04",
+      "text": "AC_FEAT_AUTH_001_05 forgot-password identical response regardless of email existence"
+    },
+    {
+      "id": "AC-05",
+      "text": "AC_FEAT_AUTH_001_06 reset with valid token+strong password succeeds"
+    },
+    {
+      "id": "AC-06",
+      "text": "no-project-access empty state directs user to contact Admin"
+    }
+  ],
+  "projectPatternProfile": "- Architecture/dependency direction: feature-domain. `src/modules/<Feature>` owns components/hooks/constants; transport in `src/services/<x>Service` extending `src/services/apiService.ts` over the shared `src/services/axios.ts` client; global client state in `src/store/authentication`; `src/routes/index.tsx` composes; `src/pages/*` compose modules into routed pages. Direction: services/store -> modules -> pages/routes. Evidence: `src/services/authService/index.ts`, `src/services/apiService.ts`, `src/pages/login/index.tsx`, `src/routes/index.tsx`.\n- Component/reuse pattern: forms use `FormProvider` + `FormItem` wrapper + `TextInput`/`TextInputPassword`/`Checkbox` primitives; buttons via `components/Button`; user feedback via `useMessage().showMessage`. Evidence: `src/modules/Authentication/components/Login/index.tsx`.\n- API and state ownership: `authService` methods return `ApiService.post` promises; hooks (`useAuth`) call them via `to()` (`utils/promise`) and map errors to `showMessage`; tokens/user persisted in Zustand via `useGetAuthenticationActions()` (`setUser`/`setAuthenticationToken`/`setRefreshToken`/`logout`). Evidence: `src/modules/Authentication/hooks/useAuth.ts`, `src/store/authentication/useAuthenticationStore.ts`, `src/store/authentication/selector.ts`.\n- Form pattern: react-hook-form with `zodResolver(schema(t))`; schema factories `(t) => z.object({...})` in `constants/schema.ts`; field keys in `FORM` map + `I*` inferred types + `*_DEFAULT_VALUE` in `constants/index.ts`; validation messages via i18n `message.E*` with `{{field}}` interpolation; shared `emailRegex`/`passwordRegex` from `src/constant/index.ts`. Evidence: `src/modules/Authentication/constants/schema.ts`, `src/modules/Authentication/constants/index.ts`, `src/constant/index.ts`.\n- TypeScript/naming/export pattern: path aliases (`components/*`, `services/*`, `store/*`, `constant`, `routes`); default-export React `FC` components; named exports for services/constants/schemas; DTO class + `z.infer` type in `constants/dto.ts`. Evidence: `src/modules/Authentication/constants/dto.ts`, `src/services/authService/index.ts`.\n- Canonical local references: `src/modules/Authentication/components/Login/index.tsx`, `src/modules/Authentication/hooks/useAuth.ts`, `src/modules/Authentication/constants/index.ts`, `src/modules/Authentication/constants/schema.ts`, `src/modules/Authentication/constants/dto.ts`, `src/services/authService/index.ts`, `src/services/apiService.ts`, `src/services/axios.ts`, `src/store/authentication/useAuthenticationStore.ts`, `src/store/authentication/selector.ts`, `src/pages/login/index.tsx`, `src/routes/index.tsx`.\n- Baseline rule IDs used because local evidence is missing: `baseline:UI-02` (no-access empty-state has no in-repo precedent); `baseline:A11Y-03` (remember-me/label a11y beyond placeholder has no in-repo precedent). All other items cite canonical local source.",
+  "designContract": "- Shared layout/components: split auth layout (left blue EkoFrame brand panel + tagline \"Nền tảng điều phối AI Agent theo vòng đời presales và SDLC, an toàn trong từng dự án.\"; right form card) via `src/pages/login` + `LoginForm`; no-access screen renders inside the existing `layout/Private` shell (sidebar + header). Reuse `components/Button`, `FormItem`, `TextInput`, `TextInputPassword`, `components/FormItem/components/Checkbox`.\n- Required states and viewports: Login (idle, field errors on blur, submitting, invalid-credentials, account-locked); Forgot (idle, submitting, identical confirmation, rate-limited); Reset (idle, strength/match errors, expired/invalid token -> redirect, success -> Login); No-access (static empty state with account + admin email + \"Đăng xuất\"). Web desktop viewport (screenshots are desktop split layout).\n- Reuse decisions: reuse existing `forgotPasswordSchema`, `loginSchema`, `resetPasswordSchema`; extend Login form with a \"Ghi nhớ đăng nhập\" checkbox and a \"Quay lại đăng nhập\" link (both present in design 01-login); reuse `resetTokenValidation` + query-param handling (`token`/`email`/`expireTime`) already in `Login/index.tsx` for the token-link reset.\n- Design evidence: `docs/EkoFrame_UI_Screens/01-login.png` (Đăng nhập, Email, Mật khẩu, Ghi nhớ đăng nhập, Quên mật khẩu?, Đăng nhập, Quay lại đăng nhập), `docs/EkoFrame_UI_Screens/02-forgot.png` (Quên mật khẩu, Gửi hướng dẫn, Quay lại đăng nhập — no OTP step), `docs/EkoFrame_UI_Screens/03-reset.png` (Đặt lại mật khẩu, \"Liên kết có hiệu lực trong 30 phút\", Mật khẩu mới, Xác nhận mật khẩu, Cập nhật mật khẩu), `docs/EkoFrame_UI_Screens/04-noaccess.png` (Chưa được cấp quyền dự án, \"Vui lòng liên hệ quản trị viên...\", Tài khoản/Quản trị hệ thống box, Đăng xuất).",
+  "decisions": "- Risks:\n  - Endpoint discrepancy: `authService` uses `/auth/admin/*` while SRS lists `/api/auth/*`, and `axios.ts` currently posts to a third path `/refresh-token`. Left to Build to reconcile against the running backend; canonical local convention (`/auth/admin/*` via `VITE_API_URL`) is treated as the accepted project pattern unless the API contract says otherwise.\n  - Existing forgot flow routes through an OTP interstitial (`MODE.OTP`, `OTPForm`) that the screenshots do not show; decision is to bypass OTP for AUTH-001 and use identical-confirmation + token-link reset. OTP code is left untouched (not deleted) to avoid unrelated churn.\n  - `resetPasswordSchema` currently maps a regex failure to `message.E4` (\"Password does not match\"); should use `message.E3` (strength text). Corrected in BUILD-06.\n  - No Vietnamese (`vi`) locale exists yet (only `en`, `ja`) though the UI copy is Vietnamese; new keys and copy handled under BUILD-01/BUILD-08 within `src/i18n`.\n- Decisions:\n  - Keep the existing react-hook-form + zod + FormProvider + FormItem stack; no new libraries.\n  - Route the refresh exchange through a new `authService.refresh` (DATA-01) rather than the inline `axios.post` currently in the interceptor.\n  - No-access page is presentational + logout only; the my-projects decision that would route a user to it belongs to MOD_006 and is out of scope.\n- Out of scope: backend brute-force lockout, Redis rate-limiting, server-side token persistence, `GET /api/permissions/my-projects` (MOD_006), email delivery.",
+  "checklist": [
+    {
+      "id": "BUILD-01",
+      "goal": "Login screen UI: split brand panel, Email/Mật khẩu, \"Ghi nhớ đăng nhập\" checkbox, \"Quên mật khẩu?\" + \"Quay lại đăng nhập\" links, Vietnamese copy",
+      "dependsOn": [],
+      "allowedPaths": ["src/pages", "src/modules/Authentication", "src/i18n"],
+      "sourceContext": [
+        {
+          "path": "src\\pages\\login\\index.tsx",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 21
+            }
+          ]
+        },
+        {
+          "path": "src\\modules\\Authentication\\components\\Login\\index.tsx",
+          "ranges": [
+            {
+              "start": 126,
+              "end": 179
+            }
+          ]
+        },
+        {
+          "path": "src\\modules\\Authentication\\constants\\index.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 27
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-01"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\components\\Login\\index.tsx",
+          "ranges": [
+            {
+              "start": 126,
+              "end": 179
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\components\\FormItem\\index.tsx",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 86
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["FormItem", "TextInput", "TextInputPassword", "Checkbox", "Button"],
+      "architectureRules": ["ARCH-04", "baseline:A11Y-03"],
+      "forbiddenChanges": ["No new form library", "no transport inlined in component"],
+      "qualityCriteria": [
+        "Split layout matches 01-login",
+        "email/password/remember-me/forgot/back-to-login present",
+        "labels have accessible names",
+        "input preserved on validation error"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "dec15e9f4531a8d6848ffefbff579fa6e167de4b1110927cc8cf08a28b6ed1d5"
+    },
+    {
+      "id": "BUILD-02",
+      "goal": "Real login data flow: replace mock login, call authService.login, persist access+refresh+identity (no project list), map INVALID_CREDENTIALS/ACCOUNT_LOCKED, redirect to HOME",
+      "dependsOn": ["BUILD-01"],
+      "allowedPaths": ["src/modules/Authentication", "src/services/authService"],
+      "sourceContext": [
+        {
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 31,
+              "end": 54
+            }
+          ]
+        },
+        {
+          "path": "src\\services\\authService\\index.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 41
+            }
+          ]
+        },
+        {
+          "path": "src\\modules\\Authentication\\constants\\dto.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 35
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-01"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 56,
+              "end": 72
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\services\\authService\\index.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 41
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["authService.login", "useGetAuthenticationActions", "UserDTO", "utils/promise to"],
+      "architectureRules": ["ARCH-06", "DATA-01", "DATA-02"],
+      "forbiddenChanges": [
+        "Must not return/persist project or role list",
+        "no ad hoc axios in hook",
+        "keep mock removed"
+      ],
+      "qualityCriteria": [
+        "On valid creds tokens+identity persisted, redirect HOME",
+        "INVALID_CREDENTIALS/ACCOUNT_LOCKED mapped",
+        "failure keeps form usable, no double submit"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "adaf0233c6d22d1673cf469a466d8f67809b57dceb01020a2350964498ea993e"
+    },
+    {
+      "id": "BUILD-03",
+      "goal": "Silent refresh + rotation: authService.refresh, interceptor persists new access+refresh pair, queues in-flight requests during a single refresh (multi-tab race)",
+      "dependsOn": ["BUILD-02"],
+      "allowedPaths": ["src/services/authService", "src/services/axios.ts"],
+      "sourceContext": [
+        {
+          "path": "src\\services\\axios.ts",
+          "ranges": [
+            {
+              "start": 44,
+              "end": 93
+            }
+          ]
+        },
+        {
+          "path": "src\\services\\authService\\index.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 41
+            }
+          ]
+        },
+        {
+          "path": "src\\store\\authentication\\useAuthenticationStore.ts",
+          "ranges": [
+            {
+              "start": 41,
+              "end": 52
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-02"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\services\\axios.ts",
+          "ranges": [
+            {
+              "start": 44,
+              "end": 93
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\store\\authentication\\useAuthenticationStore.ts",
+          "ranges": [
+            {
+              "start": 41,
+              "end": 52
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["authService.refresh", "useAuthenticationStore.setState", "failedQueue/processQueue"],
+      "architectureRules": ["ARCH-06", "DATA-01", "STATE-01"],
+      "forbiddenChanges": [
+        "Only first concurrent refresh runs",
+        "must not drop queued requests",
+        "no server cache copied into extra state"
+      ],
+      "qualityCriteria": [
+        "Single refresh rotates+persists new pair",
+        "queued 401s replay with new token",
+        "no infinite retry via _retry guard"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "1f9c896bfaf10e76fdefae0378ab0aedb4d99634d1e75f24f35b8fa784593b17"
+    },
+    {
+      "id": "BUILD-04",
+      "goal": "Refresh-token reuse detection: on INVALID_REFRESH_TOKEN clear local session (logout), reject queued requests, redirect to Login (SESSION_EXPIRED)",
+      "dependsOn": ["BUILD-03"],
+      "allowedPaths": ["src/services/authService", "src/services/axios.ts"],
+      "sourceContext": [
+        {
+          "path": "src\\services\\axios.ts",
+          "ranges": [
+            {
+              "start": 49,
+              "end": 88
+            }
+          ]
+        },
+        {
+          "path": "src\\store\\authentication\\useAuthenticationStore.ts",
+          "ranges": [
+            {
+              "start": 53,
+              "end": 60
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-03"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\services\\axios.ts",
+          "ranges": [
+            {
+              "start": 49,
+              "end": 88
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\store\\authentication\\useAuthenticationStore.ts",
+          "ranges": [
+            {
+              "start": 53,
+              "end": 60
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["logout action", "processQueue reject path"],
+      "architectureRules": ["ARCH-06", "STATE-01"],
+      "forbiddenChanges": ["Must not silently swallow reuse", "no stale tokens left after reuse"],
+      "qualityCriteria": [
+        "On INVALID_REFRESH_TOKEN local tokens cleared, queued requests rejected, redirect Login, SESSION_EXPIRED surfaced once"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "06d1ca466734c4afee3c301185ced6d6509053ef76268cf8cb5b2982dd088cb5"
+    },
+    {
+      "id": "BUILD-05",
+      "goal": "Forgot-password anti-enumeration: identical \"if this email exists\" confirmation on success/normal error; only RATE_LIMITED shows a distinct message; \"Gửi hướng dẫn\" copy; no OTP step",
+      "dependsOn": ["BUILD-01"],
+      "allowedPaths": ["src/modules/Authentication"],
+      "sourceContext": [
+        {
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 56,
+              "end": 72
+            }
+          ]
+        },
+        {
+          "path": "src\\modules\\Authentication\\components\\Login\\index.tsx",
+          "ranges": [
+            {
+              "start": 181,
+              "end": 210
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-04"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 56,
+              "end": 72
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\components\\Login\\index.tsx",
+          "ranges": [
+            {
+              "start": 181,
+              "end": 210
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["forgotPasswordSchema", "authService.forgotPassword", "useMessage"],
+      "architectureRules": ["DATA-06", "baseline:UI-02"],
+      "forbiddenChanges": ["Response/UI must not differ by email existence", "no copy branching on 404/exists"],
+      "qualityCriteria": [
+        "Success and non-rate-limit errors render identical confirmation",
+        "only RATE_LIMITED differs",
+        "no enumeration signal"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "a97c1c37c5c8e798989a01f09a0b6b4df9824e55debf3a7ed0c998ce262b9fb6"
+    },
+    {
+      "id": "BUILD-06",
+      "goal": "Reset-password via token link: strength (>=8, upper+lower+digit) + match validation, map INVALID_TOKEN/WEAK_PASSWORD, \"Liên kết có hiệu lực trong 30 phút\" + \"Cập nhật mật khẩu\" copy, success -> Login",
+      "dependsOn": ["BUILD-01"],
+      "allowedPaths": ["src/modules/Authentication"],
+      "sourceContext": [
+        {
+          "path": "src\\modules\\Authentication\\constants\\schema.ts",
+          "ranges": [
+            {
+              "start": 25,
+              "end": 37
+            }
+          ]
+        },
+        {
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 107,
+              "end": 124
+            }
+          ]
+        },
+        {
+          "path": "src\\modules\\Authentication\\components\\Login\\index.tsx",
+          "ranges": [
+            {
+              "start": 214,
+              "end": 252
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-05"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\constants\\schema.ts",
+          "ranges": [
+            {
+              "start": 25,
+              "end": 37
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\constant\\index.ts",
+          "ranges": [
+            {
+              "start": 54,
+              "end": 56
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["resetPasswordSchema", "passwordRegex", "resetTokenValidation", "TextInputPassword"],
+      "architectureRules": ["FORM-03", "FORM-05", "DATA-02"],
+      "forbiddenChanges": [
+        "No weakening of password policy",
+        "confirm field not submitted to API",
+        "keep token/email from query"
+      ],
+      "qualityCriteria": [
+        "Strength+match enforced pre-submit",
+        "INVALID_TOKEN/WEAK_PASSWORD mapped",
+        "expired link -> NOT_FOUND",
+        "success -> Login"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "d4e0cb3369425e3b80b8ef5792690568fc599f56c6525d44fc5cfbf02468ee84"
+    },
+    {
+      "id": "BUILD-07",
+      "goal": "No-access empty-state page + route: \"Chưa được cấp quyền dự án\", contact-admin text, account/admin email box, \"Đăng xuất\" via useLogout, inside private layout",
+      "dependsOn": ["BUILD-02"],
+      "allowedPaths": ["src/pages", "src/routes"],
+      "sourceContext": [
+        {
+          "path": "src\\routes\\index.tsx",
+          "ranges": [
+            {
+              "start": 21,
+              "end": 72
+            }
+          ]
+        },
+        {
+          "path": "src\\store\\authentication\\selector.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 10
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-06"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\pages\\login\\index.tsx",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 21
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\store\\authentication\\selector.ts",
+          "ranges": [
+            {
+              "start": 1,
+              "end": 10
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["useLogout", "layout/Private", "Button"],
+      "architectureRules": ["ARCH-03", "ARCH-04", "baseline:UI-02"],
+      "forbiddenChanges": ["Do not fetch my-projects (MOD_006 out of scope)", "page presentational + logout only"],
+      "qualityCriteria": [
+        "Renders empty state, account + admin email, \"Đăng xuất\" logs out and returns to Login",
+        "keyboard operable"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "cc4275eca2e0b3e78868cd2ce6fb34c2137fc8233465114e3c5441c5e6222491"
+    },
+    {
+      "id": "BUILD-08",
+      "goal": "Error-code -> i18n message map constant covering all AUTH-001 API error codes, wired into useAuth + interceptor handlers",
+      "dependsOn": ["BUILD-02"],
+      "allowedPaths": ["src/modules/Authentication", "src/i18n"],
+      "sourceContext": [
+        {
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 66,
+              "end": 68
+            }
+          ]
+        },
+        {
+          "path": "docs\\srs\\mr-srs-mod-001-auth.md",
+          "ranges": [
+            {
+              "start": 49,
+              "end": 54
+            }
+          ]
+        }
+      ],
+      "acceptanceIds": ["AC-01"],
+      "verification": ["typecheck", "lint", "build"],
+      "patternReferences": [
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 66,
+              "end": 68
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "path": "src\\modules\\Authentication\\hooks\\useAuth.ts",
+          "ranges": [
+            {
+              "start": 137,
+              "end": 139
+            }
+          ]
+        }
+      ],
+      "reuseTargets": ["i18n message keys", "showMessage"],
+      "architectureRules": ["DATA-02", "TS-03"],
+      "forbiddenChanges": ["No scattered inline string mapping across handlers"],
+      "qualityCriteria": [
+        "Single typed map resolves every AUTH-001 error code to a message key",
+        "unknown codes fall back to generic error"
+      ],
+      "qualityChecks": ["typecheck", "lint", "build"],
+      "status": "ready",
+      "evidence": [],
+      "contractHash": "8d34c898a40e7eba262ce4316d948a392288b54083e0695666c1cbb4d5c5f9d9"
+    }
+  ],
+  "verification": "- Static: `typecheck`; `lint`; `build`.\n- Runtime/component: manual walkthrough per Acceptance mapping (login/refresh/forgot/reset/no-access); automated component tests deferred until a test runner exists.\n- E2E when required: not configured; not required for this task.",
+  "executionPolicy": {
+    "plan": {
+      "agent": "plan-agent",
+      "execution": "isolated-llm",
+      "modelClass": "strong-reasoning",
+      "effort": "high"
+    },
+    "implement": {
+      "agent": "build-agent",
+      "execution": "isolated-llm",
+      "modelClass": "strong-coding",
+      "effort": "high",
+      "oneChecklistItemPerRun": true
+    },
+    "review": {
+      "agent": "review-agent",
+      "execution": "isolated-llm",
+      "modelClass": "independent-code-review",
+      "effort": "high",
+      "mustDifferFrom": "implement"
+    },
+    "fix": {
+      "agent": "fix-agent",
+      "execution": "isolated-llm",
+      "modelClass": "strong-coding",
+      "effort": "medium",
+      "freshContext": true,
+      "oneTargetPerRun": true
+    },
+    "verify": {
+      "agent": null,
+      "execution": "deterministic-cli"
+    },
+    "handoff": {
+      "agent": null,
+      "execution": "deterministic-template"
+    }
+  },
+  "coreVersion": "2.4.1",
+  "projectConfigHash": "9f14ac4f6135b7c3e3b8cf8e0038d1b2fd3e7ff826549159e786c03d6ac4f52b",
+  "projectContextHash": "b5740bd2755726e5ae5681531b743a7ed2b9b216c1fde086e90094495ec8611b",
+  "frontendRulesHash": "a2385cae6db358b44cf96c287a7b543438a5370601ca479292ade73eeddfa61f",
+  "sourcePlanHash": "d7eed58a4691295fb6d53bce3b314f5f6e314a12ab78257e18a83fa2bb3190c3",
+  "revision": 1,
+  "parentRevisionHash": null
+}

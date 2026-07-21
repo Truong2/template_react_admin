@@ -1,0 +1,76 @@
+{
+  "version": 3,
+  "facets": {
+    "ui": {
+      "references": ["ui.md", "quality.md"],
+      "keywords": ["ui", "screen", "page", "component", "layout", "antd", "tailwind"]
+    },
+    "api": {
+      "references": ["data.md", "quality.md"],
+      "keywords": ["api", "endpoint", "axios", "dto", "request", "response"]
+    },
+    "form": {
+      "references": ["forms.md", "quality.md"],
+      "keywords": ["form", "validation", "submit", "field", "react-hook-form"]
+    },
+    "server-state": {
+      "references": ["data.md"],
+      "keywords": ["query", "mutation", "cache", "pagination", "react-query"]
+    },
+    "client-state": {
+      "references": ["data.md", "architecture.md"],
+      "keywords": ["zustand", "store", "client state"]
+    },
+    "permission": {
+      "references": ["security.md", "quality.md"],
+      "keywords": ["permission", "role", "rbac", "forbidden", "authorization"]
+    },
+    "bugfix": {
+      "references": ["quality.md", "testing.md", "typescript.md"],
+      "keywords": ["bug", "fix", "error", "regression", "reproduce"]
+    },
+    "refactor": {
+      "references": ["architecture.md", "testing.md", "typescript.md"],
+      "keywords": ["refactor", "cleanup", "migration", "architecture"]
+    },
+    "responsive": {
+      "references": ["ui.md"],
+      "keywords": ["responsive", "mobile", "tablet", "breakpoint"]
+    },
+    "accessibility": {
+      "references": ["ui.md", "quality.md"],
+      "keywords": ["accessibility", "a11y", "keyboard", "aria", "focus"]
+    },
+    "testing": {
+      "references": ["testing.md"],
+      "keywords": ["test", "vitest", "jest", "playwright", "e2e"]
+    },
+    "performance": {
+      "references": ["quality.md", "architecture.md"],
+      "keywords": ["performance", "bundle", "render", "memo", "lazy"]
+    },
+    "security": {
+      "references": ["security.md"],
+      "keywords": ["security", "xss", "csrf", "token", "auth"]
+    },
+    "build": {
+      "references": ["architecture.md", "testing.md", "typescript.md"],
+      "keywords": ["build", "vite", "webpack", "config", "ci"]
+    },
+    "hotfix": {
+      "references": ["quality.md", "testing.md"],
+      "keywords": ["hotfix", "production", "incident", "urgent"]
+    }
+  },
+  "strict_triggers": ["build"],
+  "strict_keywords": [
+    "payment",
+    "delete data",
+    "file upload",
+    "migration",
+    "design system migration",
+    "credential storage change",
+    "authorization model change"
+  ],
+  "quick_keywords": ["typo", "copy", "label", "small style", "spacing", "minor css"]
+}

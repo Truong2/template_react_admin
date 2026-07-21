@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 5,
+  "project": {
+    "name": "BaseSource",
+    "framework": "vite-react",
+    "sourceRoot": "src"
+  },
+  "stack": {
+    "react": "^19.1.0",
+    "ui": ["antd", "tailwindcss"],
+    "form": "react-hook-form",
+    "serverState": "tanstack-query",
+    "clientState": "zustand",
+    "http": "axios"
+  },
+  "paths": {
+    "features": "src/modules",
+    "sharedComponents": "src/components",
+    "api": "src/services",
+    "routes": "src/pages",
+    "tests": "src"
+  },
+  "commands": {
+    "typecheck": "tsc --noEmit",
+    "lint": "yarn run lint",
+    "build": "yarn run build"
+  },
+  "verification": {
+    "profiles": {
+      "quick": ["typecheck"],
+      "standard": ["typecheck", "lint", "build"],
+      "strict": ["typecheck", "lint", "test", "build"]
+    },
+    "timeoutSeconds": 180,
+    "ignoreChangedPaths": [
+      "docs/frontend-tasks/",
+      ".frontend-delivery/",
+      ".claude/",
+      ".codex/",
+      ".agents/",
+      "bin/fe-kit.mjs",
+      "fe-kit.config.json",
+      "docs/frontend-context/",
+      "CLAUDE.md",
+      "AGENTS.md"
+    ],
+    "optionalCommands": ["lintTypes", "lintArchitecture"],
+    "allowMissingAtPlan": false
+  },
+  "context": {
+    "index": "auto",
+    "modeSpecificPackets": true,
+    "useCompiledContract": true,
+    "maxExpansionRounds": 2,
+    "filesPerExpansion": 3,
+    "budgetPolicy": "warn",
+    "profilePolicy": {
+      "default": "standard",
+      "maxAutoProfile": "standard",
+      "requireReasonForUpgrade": true
+    }
+  },
+  "quality": {
+    "patternPrecedence": [
+      "task-inputs",
+      "project-conventions",
+      "local-source-patterns",
+      "official-framework-rules",
+      "bundled-baseline"
+    ],
+    "requireProjectPatternProfile": true,
+    "requireChecklistQualityContract": true,
+    "requirePatternReferences": true,
+    "allowBaselineRuleFallback": true,
+    "requireRuleBackedReviewFindings": true,
+    "reviewIndependencePolicy": {
+      "default": "attested",
+      "quick": "attested",
+      "standard": "attested",
+      "strict": "verified"
+    },
+    "architectureGate": "when-configured",
+    "requireResponsive": true,
+    "requireAccessibility": true,
+    "requireLoadingEmptyErrorStates": true
+  },
+  "reporting": {
+    "mode": "compact"
+  },
+  "agents": {
+    "nestedAgents": false,
+    "modePolicy": {
+      "plan": {
+        "agent": "plan-agent",
+        "execution": "isolated-llm",
+        "modelClass": "strong-reasoning",
+        "effort": "high"
+      },
+      "implement": {
+        "agent": "build-agent",
+        "execution": "isolated-llm",
+        "modelClass": "strong-coding",
+        "effort": "high",
+        "oneChecklistItemPerRun": true
+      },
+      "review": {
+        "agent": "review-agent",
+        "execution": "isolated-llm",
+        "modelClass": "independent-code-review",
+        "effort": "high",
+        "mustDifferFrom": "implement"
+      },
+      "fix": {
+        "agent": "fix-agent",
+        "execution": "isolated-llm",
+        "modelClass": "strong-coding",
+        "effort": "medium",
+        "freshContext": true,
+        "oneTargetPerRun": true
+      },
+      "verify": {
+        "agent": null,
+        "execution": "deterministic-cli"
+      },
+      "handoff": {
+        "agent": null,
+        "execution": "deterministic-template"
+      }
+    },
+    "providerModelMap": {
+      "claude": {
+        "plan": "opus",
+        "implement": "sonnet",
+        "review": "opus",
+        "fix": "sonnet"
+      },
+      "codex": {
+        "plan": null,
+        "implement": null,
+        "review": null,
+        "fix": null
+      }
+    }
+  },
+  "capabilities": {
+    "browser": false,
+    "visualDiff": false,
+    "runtimeExecutionReceipt": {
+      "enabled": false,
+      "verifierCommand": null
+    }
+  }
+}

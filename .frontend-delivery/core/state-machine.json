@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "states": ["active", "blocked", "ready", "completed"],
+  "steps": ["plan", "implement", "review", "fix", "verify", "handoff"],
+  "rules": {
+    "one_active_task_per_worktree": true,
+    "state_changes_via_cli": true,
+    "evidence_bound_to_head_and_worktree": true,
+    "review_invalidated_by_code_change": true,
+    "fix_returns_to_origin_gate": true
+  }
+}

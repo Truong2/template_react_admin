@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend Delivery Runtime Execution Receipt",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "snapshotId",
+    "step",
+    "taskId",
+    "runId",
+    "provider",
+    "runtime",
+    "model",
+    "packetHash",
+    "issuedAt",
+    "verified",
+    "evidenceSource"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "enum": ["claude", "codex"]
+    },
+    "runtime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packetHash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "issuedAt": {
+      "type": "string",
+      "minLength": 8
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "evidenceSource": {
+      "enum": ["runtime", "adapter", "external"]
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "step": {
+      "const": "review"
+    },
+    "snapshotId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

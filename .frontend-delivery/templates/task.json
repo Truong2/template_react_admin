@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "id": "<TASK_ID>",
+  "title": "<TITLE>",
+  "description": "<DESCRIPTION>",
+  "profile": "standard",
+  "facets": [],
+  "acceptance": [],
+  "scope": {
+    "in": [],
+    "out": [],
+    "allowedPaths": [],
+    "mode": "bounded"
+  },
+  "sources": [],
+  "inputs": [],
+  "workflow": {
+    "status": "active",
+    "currentStep": "plan",
+    "completedSteps": ["understand"],
+    "blocked": null
+  },
+  "context": {
+    "expandedFiles": [],
+    "expandedFilesByStep": {},
+    "expansionHistory": []
+  },
+  "execution": {
+    "createdBy": "human",
+    "plannedBy": null,
+    "implementedBy": null,
+    "reviewedBy": null,
+    "branch": null,
+    "worktree": null
+  },
+  "decisions": [],
+  "createdAt": "",
+  "updatedAt": "",
+  "verification": {
+    "requiredCommands": []
+  },
+  "profileDecision": {
+    "requested": "auto",
+    "candidate": "standard",
+    "selected": "standard",
+    "reasons": []
+  },
+  "compiledContract": null,
+  "capabilities": null
+}

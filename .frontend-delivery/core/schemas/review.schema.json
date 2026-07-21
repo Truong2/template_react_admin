@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend Delivery Review",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "recordedAt",
+    "reviewer",
+    "runId",
+    "modelIdentity",
+    "independenceStatus",
+    "result",
+    "summary",
+    "findings",
+    "snapshotId",
+    "packetHash",
+    "changeSetHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 3
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recordedAt": {
+      "type": "string",
+      "minLength": 8
+    },
+    "reviewer": {
+      "enum": ["claude", "codex"]
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executionReceipt": {
+      "type": "object"
+    },
+    "independenceStatus": {
+      "enum": ["verified", "attested-model-separated", "unverified"]
+    },
+    "independent": {
+      "type": "boolean"
+    },
+    "result": {
+      "enum": ["passed", "changes_requested"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 8
+    },
+    "findings": {
+      "type": "array"
+    },
+    "snapshotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packetHash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "changeSetHash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend Delivery Evidence",
+  "type": "object",
+  "required": ["schemaVersion", "taskId", "recordedAt", "changeSetHash", "configHash", "commands", "passed"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "taskId": { "type": "string" },
+    "headCommit": { "type": "string" },
+    "changeSetHash": { "type": "string", "minLength": 64, "maxLength": 64 },
+    "configHash": { "type": "string", "minLength": 64, "maxLength": 64 },
+    "passed": { "type": "boolean" },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "exitCode"],
+        "properties": {
+          "name": { "type": "string" },
+          "command": { "type": ["string", "null"] },
+          "exitCode": { "type": ["integer", "null"] },
+          "outputHash": { "type": "string" }
+        }
+      }
+    }
+  }
+}

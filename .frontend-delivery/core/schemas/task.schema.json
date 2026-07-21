@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend Delivery Task",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "description", "profile", "facets", "acceptance", "scope", "workflow"],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 8
+    },
+    "profile": {
+      "enum": ["quick", "standard", "strict"]
+    },
+    "facets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-[0-9]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["mode", "allowedPaths"],
+      "properties": {
+        "mode": {
+          "enum": ["bounded", "repository-wide"]
+        },
+        "allowedPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "ranges": {
+            "type": "array"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "profileDecision": {
+      "type": "object"
+    },
+    "compiledContract": {
+      "type": ["object", "null"]
+    },
+    "capabilities": {
+      "type": ["object", "null"]
+    },
+    "context": {
+      "type": "object"
+    }
+  }
+}
